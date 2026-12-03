@@ -200,7 +200,7 @@ export function nextInCycle(list: string[], last: string | undefined): string | 
 /** the taskbot the large map opens on and the first Tab stop: the worst score of the worst grade */
 export function worstTaskbot(scores: Record<string, BotScore>): string | undefined {
   const order = gradeOrder(scores)
-  return [...GRADES].reverse().map((g) => order[g][0]).find(Boolean)
+  return GRADES.toReversed().map((g) => order[g][0]).find(Boolean)
 }
 
 /** the taskbot an overflowing first view centers: the one of the first Fix first item, else the worst taskbot */
@@ -211,8 +211,8 @@ export function firstViewAnchor(analysis: Pick<ProjectAnalysis, 'findings' | 'ta
 /** taskbots in reading order of the layout: by column, then down (top to bottom layout: by row, then right) */
 export function layoutOrder(nodes: { id: string; position: { x: number; y: number } }[], vertical: boolean): string[] {
   const [main, cross] = vertical ? (['y', 'x'] as const) : (['x', 'y'] as const)
-  return [...nodes]
-    .sort((a, b) => a.position[main] - b.position[main] || a.position[cross] - b.position[cross])
+  return nodes
+    .toSorted((a, b) => a.position[main] - b.position[main] || a.position[cross] - b.position[cross])
     .map((n) => n.id)
 }
 

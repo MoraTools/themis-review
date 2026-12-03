@@ -82,8 +82,6 @@ export default function EditorDrawer({
   const dialogRef = useRef<HTMLDialogElement>(null)
   // set once the editor closes, so a second close (the dialog close event after Close) does nothing
   const closed = useRef(false)
-  // the page parts made inert while the dialog is open
-  const inerted = useRef<HTMLElement[]>([])
   const codeListRef = useRef<HTMLOListElement>(null)
   const findingsRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ code: null, vars: null, findings: null })
@@ -137,11 +135,6 @@ export default function EditorDrawer({
     if (document.activeElement?.matches(':focus-visible')) dialog.dataset.kbd = ''
     const pointer = () => delete dialog.dataset.kbd
     dialog.addEventListener('pointerdown', pointer, { once: true })
-    // the page behind leaves the accessibility tree: inert on every sibling of the dialog that is not inert yet
-    inerted.current = [...(dialog.parentElement?.children ?? [])].filter(
-      (el): el is HTMLElement => el !== dialog && el instanceof HTMLElement && !el.inert,
-    )
-    for (const el of inerted.current) el.inert = true
     dialog.showModal()
     // focus starts on the selected tab, so the arrow keys work at once
     tabRefs.current[tab]?.focus()
@@ -151,16 +144,9 @@ export default function EditorDrawer({
     return () => {
       closed.current = true
       dialog.removeEventListener('pointerdown', pointer)
-      release()
       if (dialog.open) dialog.close()
     }
   }, [])
-
-  // before the dialog closes, so it can give focus back to the opener behind it
-  function release() {
-    for (const el of inerted.current) el.inert = false
-    inerted.current = []
-  }
 
   if (!bot) return null
   const metrics = analysis.metrics[botPath]
@@ -219,7 +205,7 @@ export default function EditorDrawer({
   const cardId = (f: Finding) => 'editor-finding-' + findings.indexOf(f)
   const lost = lostPoints(findings)
   // cards in the Points lost order, as in the report; `findings` keeps the severity order for the line flags
-  const entries = groupFindings([...visible].sort(compareByFamily(lost)))
+  const entries = groupFindings(visible.toSorted(compareByFamily(lost)))
   const points = entryPoints(entries, lost)
   const firstOfFamily = (group: string) => findings.find((f) => capGroup(f.ruleId) === group)
   // a Points lost item opens the Findings tab (with its severity on) before PointsLost scrolls to the card
@@ -245,14 +231,12 @@ export default function EditorDrawer({
   const close = () => {
     if (closed.current) return
     closed.current = true
-    release()
     dialogRef.current?.close()
     onClose()
   }
   // a rule id goes to the Rules view; the dialog closes first, so focus can move to the rule row
   const showRule = onRule && ((ruleId: string) => {
     closed.current = true
-    release()
     dialogRef.current?.close()
     onRule(ruleId)
   })

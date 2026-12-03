@@ -55,7 +55,7 @@ export default function Rules({ analysis }: { analysis: ProjectAnalysis | null }
         case 'deducted': return r.deducted
       }
     }
-    return [...list].sort((a, b) => {
+    return list.toSorted((a, b) => {
       const x = value(a)
       const y = value(b)
       const cmp = typeof x === 'string' ? x.localeCompare(String(y)) : (x as number) - (y as number)

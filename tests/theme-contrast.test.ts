@@ -41,6 +41,16 @@ function hueGap(x: number, y: number) {
 function tokens(block: string) {
   return Object.fromEntries([...block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]))
 }
+const palette = tokens(css.match(/^:root \{([^}]+)\}/m)![1])
+const darkBlock = css.match(/:root\[data-theme="dark"\] \{([^}]+)\}/)![1]
+const darkOverrides = tokens(darkBlock)
+function themeTokens(theme: 'light' | 'dark') {
+  const values = Object.fromEntries(Object.entries(palette).map(([name, value]) => {
+    const pair = value.match(/^light-dark\(([^,]+),\s*([^,]+)\)$/)
+    return [name, pair ? pair[theme === 'light' ? 1 : 2].trim() : value]
+  }))
+  return theme === 'dark' ? { ...values, ...darkOverrides } : values
+}
 function resolve(value: string, values: Record<string, string>): Color {
   if (/^#[\da-f]{6}$/i.test(value)) return [1, 3, 5].map(i => parseInt(value.slice(i, i + 2), 16) / 255) as Color
   const variable = value.match(/^var\((--[\w-]+)\)$/)
@@ -52,10 +62,9 @@ function resolve(value: string, values: Record<string, string>): Color {
 }
 
 const grades = ['a', 'b', 'c', 'd', 'f']
-for (const theme of ['light', 'dark']) {
+for (const theme of ['light', 'dark'] as const) {
   describe(`${theme} grade tokens`, () => {
-    const block = css.match(new RegExp(`:root\\[data-theme="${theme}"\\] \\{([^}]+)\\}`))![1]
-    const values = tokens(block)
+    const values = themeTokens(theme)
     const colors = grades.map(grade => resolve(values[`--grade-${grade}`], values))
     it('computes at least 4.5:1 against every report ground', () => {
       const rows = grades.map((grade, i) => {
@@ -158,21 +167,23 @@ for (const theme of ['light', 'dark']) {
 }
 
 describe('palette blocks', () => {
-  const block = (pattern: RegExp) => tokens(css.match(pattern)![1])
-  const light = block(/:root\[data-theme="light"\] \{([^}]+)\}/)
-  const dark = block(/:root\[data-theme="dark"\] \{([^}]+)\}/)
-  const system = block(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\) \{([^}]+)\}/)
-  const print = block(/@media print \{\s*:root, :root\[data-theme\] \{([^}]+)\}/)
-  // the only tokens print sets on purpose: a white page
-  const PRINT_OVERRIDES = { '--bg': '#ffffff' }
-  it('keeps the system dark block equal to the explicit dark block, token for token', () => {
-    expect(system).toEqual(dark)
+  const nonColors = ['--chip-ink-mix', '--seal-blend', '--seal-filter', '--shadow-overlay']
+  const system = css.match(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\) \{([^}]+)\}/)![1]
+  const print = css.match(/@media print \{\s*:root, :root\[data-theme\] \{([^}]+)\}/)![1]
+  it('keeps the non-color overrides equal in system and explicit dark, token for token', () => {
+    expect(css).toMatch(/^:root \{\s*color-scheme:\s*light dark;/m)
+    expect(css).toMatch(/:root\[data-theme="light"\] \{\s*color-scheme:\s*light;\s*\}/)
+    expect(darkBlock).toMatch(/color-scheme:\s*dark;/)
+    expect(Object.keys(darkOverrides).sort()).toEqual(nonColors)
+    expect(tokens(system)).toEqual(darkOverrides)
   })
   it('uses the light tokens for print, apart from the listed print overrides', () => {
-    expect(print).toEqual({ ...light, ...PRINT_OVERRIDES })
+    expect(print).toMatch(/color-scheme:\s*light;/)
+    const light = themeTokens('light')
+    expect(tokens(print)).toEqual({ '--bg': '#ffffff', ...Object.fromEntries(nonColors.map(name => [name, light[name]])) })
   })
   it('defines the same token names in light and dark', () => {
-    expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort())
+    expect(Object.keys(themeTokens('dark')).sort()).toEqual(Object.keys(themeTokens('light')).sort())
   })
 })
 

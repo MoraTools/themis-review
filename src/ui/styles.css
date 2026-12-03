@@ -4,31 +4,31 @@
 @font-face{font-family:Cormorant;font-style:normal;font-weight:300 700;font-display:swap;src:url('./fonts/cormorant-300-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
 
 /* Suite tokens. Color literals belong only in these token blocks. */
-:root:not([data-theme]), :root[data-theme="light"] {
-  color-scheme:light;
-  --rail:#ebe9e6;
-  --bg:#f4f3f1;
-  --surface:#fcfcfa;
-  --surface-raised:#f9f8f5;
-  --surface-strong:#efeeeb;
-  --field-bg:#fffefe;
-  --border:#dcdad7;
-  --border-strong:#807d77;
-  --text:#282521;
-  --text-muted:#59544e;
-  --text-subtle:#6c6760;
-  --accent:#ebb432;
-  --accent-hover:#e2a821;
-  --accent-edge:#bb881a;
-  --accent-text:#865901;
+:root {
+  color-scheme:light dark;
+  --rail:light-dark(#ebe9e6, #110f0d);
+  --bg:light-dark(#f4f3f1, #191715);
+  --surface:light-dark(#fcfcfa, #201e1b);
+  --surface-raised:light-dark(#f9f8f5, #272522);
+  --surface-strong:light-dark(#efeeeb, #302d29);
+  --field-bg:light-dark(#fffefe, #151311);
+  --border:light-dark(#dcdad7, #393632);
+  --border-strong:light-dark(#807d77, #7c7870);
+  --text:light-dark(#282521, #e4e1db);
+  --text-muted:light-dark(#59544e, #b8b4aa);
+  --text-subtle:light-dark(#6c6760, #9b968d);
+  --accent:light-dark(#ebb432, #efbc4b);
+  --accent-hover:light-dark(#e2a821, #f7cd6c);
+  --accent-edge:light-dark(#bb881a, #efbc4b);
+  --accent-text:light-dark(#865901, #efbc4b);
   --on-accent:#1c1503;
-  --focus:#865901;
-  --ok:#137738;
-  --warn:#945900;
-  --crit:#bd3d1b;
-  --crit-text:#ab3415;
-  --info:#1f689d;
-  --selection:rgb(235 180 50 / 30%);
+  --focus:light-dark(#865901, #efbc4b);
+  --ok:light-dark(#137738, #5bbd74);
+  --warn:light-dark(#945900, #f5a84b);
+  --crit:light-dark(#bd3d1b, #f16f46);
+  --crit-text:light-dark(#ab3415, #f2b39d);
+  --info:light-dark(#1f689d, #79b1e0);
+  --selection:light-dark(rgb(235 180 50 / 30%), rgb(239 188 75 / 28%));
   --hover-bg:var(--surface-raised);
   --hover-border:var(--border-strong);
   --shadow-overlay:0 12px 32px rgb(40 35 25 / 16%);
@@ -36,128 +36,41 @@
   --seal-filter:invert(1);
   --seal-blend:multiply;
   /* grades have their own values: B parts from --info, C from the gold and from D (tests/theme-contrast.test.ts) */
-  --grade-a: #1c6e36;
-  --grade-b: #1d4f82;
-  --grade-c: #6f420a;
-  --grade-d: #ab4c11;
-  /* F: a deeper red than the orange D, with a lower lightness */
-  --grade-f: #a61b1b;
-  --edge-call: var(--accent-text);
-  --type-string: #17689e;
-  --type-number: #17743c;
-  --type-dictionary: #7543af;
-  --type-list: #5c7a12;
-  --type-boolean: #a32d65;
-  --type-datetime: #08776e;
-  --type-file: #806300;
-  --type-table: #b13d3d;
-  --type-record: #6a519e;
-  --type-window: #566779;
-  --type-any: #484d56;
+  --grade-a: light-dark(#1c6e36, #6cc17e);
+  --grade-b: light-dark(#1d4f82, #8eccf9);
+  --grade-c: light-dark(#6f420a, #dda051);
+  --grade-d: light-dark(#ab4c11, #f37e47);
+  /* Light F: a deeper red than the orange D, with a lower lightness
+   * Dark F: the strongest red, not lighter and not less saturated than D, and a cooler hue (25 degrees or more from D) */
+  --grade-f: light-dark(#a61b1b, #f6728b);
+  --edge-call: light-dark(var(--accent-text), var(--accent));
+  --type-string: light-dark(#17689e, #63b3ed);
+  --type-number: light-dark(#17743c, #68d391);
+  --type-dictionary: light-dark(#7543af, #b794f4);
+  --type-list: light-dark(#5c7a12, #b5d86a);
+  --type-boolean: light-dark(#a32d65, #f687b3);
+  --type-datetime: light-dark(#08776e, #4fd1c5);
+  --type-file: light-dark(#806300, #f6e05e);
+  --type-table: light-dark(#b13d3d, #fc8181);
+  --type-record: light-dark(#6a519e, #d6bcfa);
+  --type-window: light-dark(#566779, #a0aec0);
+  --type-any: light-dark(#484d56, #cbd5e0);
 }
+:root[data-theme="light"] { color-scheme:light; }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --rail:#110f0d;
-  --bg:#191715;
-  --surface:#201e1b;
-  --surface-raised:#272522;
-  --surface-strong:#302d29;
-  --field-bg:#151311;
-  --border:#393632;
-  --border-strong:#7c7870;
-  --text:#e4e1db;
-  --text-muted:#b8b4aa;
-  --text-subtle:#9b968d;
-  --accent:#efbc4b;
-  --accent-hover:#f7cd6c;
-  --accent-edge:#efbc4b;
-  --accent-text:#efbc4b;
-  --on-accent:#1c1503;
-  --focus:#efbc4b;
-  --ok:#5bbd74;
-  --warn:#f5a84b;
-  --crit:#f16f46;
-  --crit-text:#f2b39d;
-  --info:#79b1e0;
-  --selection:rgb(239 188 75 / 28%);
-  --hover-bg:var(--surface-raised);
-  --hover-border:var(--border-strong);
   --shadow-overlay:0 18px 50px rgb(0 0 0 / 45%);
   --chip-ink-mix:100%;
   --seal-filter:none;
   --seal-blend:screen;
-  /* grades have their own values: B parts from --info, C from the gold and from D (tests/theme-contrast.test.ts) */
-  --grade-a: #6cc17e;
-  --grade-b: #8eccf9;
-  --grade-c: #dda051;
-  --grade-d: #f37e47;
-  /* F: the strongest red, not lighter and not less saturated than D, and a cooler hue (25 degrees or more from D) */
-  --grade-f: #f6728b;
-  --edge-call: var(--accent);
-  --type-string: #63b3ed;
-  --type-number: #68d391;
-  --type-dictionary: #b794f4;
-  --type-list: #b5d86a;
-  --type-boolean: #f687b3;
-  --type-datetime: #4fd1c5;
-  --type-file: #f6e05e;
-  --type-table: #fc8181;
-  --type-record: #d6bcfa;
-  --type-window: #a0aec0;
-  --type-any: #cbd5e0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-  color-scheme:dark;
-  --rail:#110f0d;
-  --bg:#191715;
-  --surface:#201e1b;
-  --surface-raised:#272522;
-  --surface-strong:#302d29;
-  --field-bg:#151311;
-  --border:#393632;
-  --border-strong:#7c7870;
-  --text:#e4e1db;
-  --text-muted:#b8b4aa;
-  --text-subtle:#9b968d;
-  --accent:#efbc4b;
-  --accent-hover:#f7cd6c;
-  --accent-edge:#efbc4b;
-  --accent-text:#efbc4b;
-  --on-accent:#1c1503;
-  --focus:#efbc4b;
-  --ok:#5bbd74;
-  --warn:#f5a84b;
-  --crit:#f16f46;
-  --crit-text:#f2b39d;
-  --info:#79b1e0;
-  --selection:rgb(239 188 75 / 28%);
-  --hover-bg:var(--surface-raised);
-  --hover-border:var(--border-strong);
-  --shadow-overlay:0 18px 50px rgb(0 0 0 / 45%);
-  --chip-ink-mix:100%;
-  --seal-filter:none;
-  --seal-blend:screen;
-  /* grades have their own values: B parts from --info, C from the gold and from D (tests/theme-contrast.test.ts) */
-  --grade-a: #6cc17e;
-  --grade-b: #8eccf9;
-  --grade-c: #dda051;
-  --grade-d: #f37e47;
-  /* F: the strongest red, not lighter and not less saturated than D, and a cooler hue (25 degrees or more from D) */
-  --grade-f: #f6728b;
-  --edge-call: var(--accent);
-  --type-string: #63b3ed;
-  --type-number: #68d391;
-  --type-dictionary: #b794f4;
-  --type-list: #b5d86a;
-  --type-boolean: #f687b3;
-  --type-datetime: #4fd1c5;
-  --type-file: #f6e05e;
-  --type-table: #fc8181;
-  --type-record: #d6bcfa;
-  --type-window: #a0aec0;
-  --type-any: #cbd5e0;
-}
+    --shadow-overlay:0 18px 50px rgb(0 0 0 / 45%);
+    --chip-ink-mix:100%;
+    --seal-filter:none;
+    --seal-blend:screen;
+  }
 }
 :root{--font-ui:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--font-mono:Consolas,"Cascadia Mono",ui-monospace,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;--font-display:"Cormorant",Georgia,serif;--radius:4px;--radius-chip:3px;--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-22:22px;--fs-26:26px;--fs-32:32px;--fs-40:40px;--fs-64:64px;--fs-80:80px;--fs-display:clamp(44px,5vw,64px);--lh-label:1.3;--lh-snug:1.4;--lh-body:1.5;--control-h:32px;--target-min:24px;--selected-border:var(--text);--selected-bg:var(--surface-strong);--track-label:.06em;--track-chip:.04em;--beam-low:color-mix(in oklab,var(--accent-edge) 45%,var(--surface));--beam-high:color-mix(in oklab,var(--accent) 65%,var(--surface));--mask-ink:var(--text);--minimap-mask:color-mix(in oklab,var(--bg) 35%,transparent)}
 
@@ -389,8 +302,6 @@ a.score-badge { color: inherit; text-decoration: none; }
   padding: 2px;
   clip-path: inset(0 round var(--radius));
   background: var(--beam-conic);
-  -webkit-mask: linear-gradient(var(--mask-ink) 0 0) content-box, linear-gradient(var(--mask-ink) 0 0);
-  -webkit-mask-composite: xor;
   mask: linear-gradient(var(--mask-ink) 0 0) content-box, linear-gradient(var(--mask-ink) 0 0);
   mask-composite: exclude;
   pointer-events: none;
@@ -404,18 +315,12 @@ a.score-badge { color: inherit; text-decoration: none; }
   padding: 3px;
   clip-path: inset(0 round var(--radius));
   background: var(--beam-conic);
-  -webkit-mask: linear-gradient(var(--mask-ink) 0 0) content-box, linear-gradient(var(--mask-ink) 0 0);
-  -webkit-mask-composite: xor;
   mask: linear-gradient(var(--mask-ink) 0 0) content-box, linear-gradient(var(--mask-ink) 0 0);
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0.5;
   filter: blur(4px);
   z-index: 1;
-}
-@supports not ((background: conic-gradient(from 0deg, var(--accent), var(--surface))) or (--beam-angle: 0deg)) {
-  .dropzone::before,
-  .dropzone::after { display: none; }
 }
 
 .dropzone-tabs {
@@ -1445,56 +1350,13 @@ input:focus,select:focus,textarea:focus { border-color:var(--accent-edge); }
 /* Print always uses the light suite token block, including distinct grades. */
 @media print {
   :root, :root[data-theme] {
-  color-scheme:light;
-  --rail:#ebe9e6;
-  --bg:#ffffff;
-  --surface:#fcfcfa;
-  --surface-raised:#f9f8f5;
-  --surface-strong:#efeeeb;
-  --field-bg:#fffefe;
-  --border:#dcdad7;
-  --border-strong:#807d77;
-  --text:#282521;
-  --text-muted:#59544e;
-  --text-subtle:#6c6760;
-  --accent:#ebb432;
-  --accent-hover:#e2a821;
-  --accent-edge:#bb881a;
-  --accent-text:#865901;
-  --on-accent:#1c1503;
-  --focus:#865901;
-  --ok:#137738;
-  --warn:#945900;
-  --crit:#bd3d1b;
-  --crit-text:#ab3415;
-  --info:#1f689d;
-  --selection:rgb(235 180 50 / 30%);
-  --hover-bg:var(--surface-raised);
-  --hover-border:var(--border-strong);
-  --shadow-overlay:0 12px 32px rgb(40 35 25 / 16%);
-  --chip-ink-mix:90%;
-  --seal-filter:invert(1);
-  --seal-blend:multiply;
-  /* grades have their own values: B parts from --info, C from the gold and from D (tests/theme-contrast.test.ts) */
-  --grade-a: #1c6e36;
-  --grade-b: #1d4f82;
-  --grade-c: #6f420a;
-  --grade-d: #ab4c11;
-  /* F: a deeper red than the orange D, with a lower lightness */
-  --grade-f: #a61b1b;
-  --edge-call: var(--accent-text);
-  --type-string: #17689e;
-  --type-number: #17743c;
-  --type-dictionary: #7543af;
-  --type-list: #5c7a12;
-  --type-boolean: #a32d65;
-  --type-datetime: #08776e;
-  --type-file: #806300;
-  --type-table: #b13d3d;
-  --type-record: #6a519e;
-  --type-window: #566779;
-  --type-any: #484d56;
-}
+    color-scheme:light;
+    --bg:#ffffff;
+    --shadow-overlay:0 12px 32px rgb(40 35 25 / 16%);
+    --chip-ink-mix:90%;
+    --seal-filter:invert(1);
+    --seal-blend:multiply;
+  }
   * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   body { background:var(--bg); color:var(--text); }
   .no-print, .dropzone::before, .dropzone::after { display:none !important; }

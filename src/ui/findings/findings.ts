@@ -125,7 +125,7 @@ export function fixFirst(
   })
   const score = (i: FixItem) => analysis.scores[i.botPath]?.score ?? 100
   // a stable sort keeps the input order of ties
-  const sorted = [...all].sort((a, b) => b.project - a.project || score(a) - score(b))
+  const sorted = all.toSorted((a, b) => b.project - a.project || score(a) - score(b))
   // within one size, a taskbot's 2nd item comes after the 1st items of the other taskbots
   const rank = new Map<FixItem, number>()
   const seen = new Map<string, number>()
@@ -134,7 +134,7 @@ export function fixFirst(
     rank.set(i, seen.get(key) ?? 0)
     seen.set(key, (seen.get(key) ?? 0) + 1)
   }
-  const ordered = [...sorted].sort((a, b) => b.project - a.project || rank.get(a)! - rank.get(b)!)
+  const ordered = sorted.toSorted((a, b) => b.project - a.project || rank.get(a)! - rank.get(b)!)
   const items = ordered.slice(0, n)
   const last = items.at(-1)
   const ties = last ? ordered.slice(n).filter((i) => i.project === last.project) : []

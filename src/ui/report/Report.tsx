@@ -110,7 +110,7 @@ export default function Report({
         case 'score': return r.s.score
       }
     }
-    return [...list].sort((a, b) => {
+    return list.toSorted((a, b) => {
       const x = value(a)
       const y = value(b)
       const cmp = typeof x === 'string' ? x.localeCompare(String(y)) : (x as number) - (y as number)
